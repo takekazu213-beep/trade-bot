@@ -42,7 +42,8 @@ def main() -> None:
         sys.exit(0)
 
     hot_etfs = [s["etf"] for s in hot_sectors]
-    print(f"\n[2/4] 注目セクター: {', '.join(f'{s[\"name\"]}({s[\"etf\"]})' for s in hot_sectors)}")
+    sector_labels = ", ".join(s["name"] + "(" + s["etf"] + ")" for s in hot_sectors)
+    print(f"\n[2/4] 注目セクター: {sector_labels}")
 
     # Step 3: 個別銘柄スクリーニング
     print("\n[3/4] 銘柄スクリーニング中...")
